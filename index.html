@@ -20,9 +20,9 @@
   --shadow:0 18px 44px rgba(3,34,42,.12);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-img{max-width:100%;display:block}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button{font:inherit;cursor:pointer;min-height:2.25rem}
 h1,h2,.serif{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.08;margin:0}
@@ -142,7 +142,8 @@ nav.main a:hover,nav.main a.active{color:var(--teal);border-bottom-color:var(--t
 .filter-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.4rem}
 .filter-btn{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:.55rem 1.25rem;font-weight:700;min-height:44px}
 .filter-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.example-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
+.example-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:44px}
+.example-card{display:flex;flex-direction:column;min-width:0}
 .example-card.hide{display:none}
 .example-card .thumb{border-radius:18px;overflow:hidden;position:relative}
 .example-card img{aspect-ratio:16/10.5;object-fit:cover;width:100%;transition:transform .35s}
@@ -150,7 +151,7 @@ nav.main a:hover,nav.main a.active{color:var(--teal);border-bottom-color:var(--t
 .example-card .kind{position:absolute;left:14px;top:14px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;font-size:.8rem;font-weight:800;padding:.3rem .7rem}
 .example-card h3{margin-top:1.3rem;font-size:1.32rem}
 .example-card p{color:var(--ink-soft);margin-top:.5rem}
-.example-card a{display:inline-flex;gap:.45rem;align-items:center;font-weight:700;color:var(--teal-dark);text-decoration:none;margin-top:.9rem;padding:.5rem 0;min-height:40px}
+.example-card a{display:inline-flex;gap:.45rem;align-items:center;font-weight:700;color:var(--teal-dark);text-decoration:none;margin-top:auto;padding:.9rem 0 .5rem;min-height:44px}
 .example-card a:hover{text-decoration:underline}
 .progress-line{height:5px;border-radius:99px;background:#d8ecec;margin-top:56px;overflow:hidden}
 .progress-line i{display:block;height:100%;width:100%;background:var(--teal);border-radius:99px;transition:width .4s}
@@ -197,42 +198,121 @@ footer li a:hover{color:#fff;text-decoration:underline}
 @media (max-width:1020px){
   nav.main,.header-cta{display:none}
   .menu-btn{display:block}
-  .service-cards,.example-grid{grid-template-columns:1fr 1fr}
-  .services-grid,.faq-grid{grid-template-columns:1fr;gap:44px}
-  .footer-grid{grid-template-columns:1fr 1fr}
+  .service-cards,.example-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services-grid,.faq-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .collage{grid-template-columns:1fr 1.2fr}
   .collage .c3{display:none}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
-  .header-in{min-height:66px}
+  h2{font-size:clamp(1.95rem,9vw,2.5rem)}
+  .lead{font-size:1.04rem}
+  .btn{padding:.85rem 1.1rem;text-align:center}
+  p,h2,h3,a,strong{overflow-wrap:break-word}
+
+  /* Header & menu */
+  .header-in{min-height:64px;gap:.8rem}
+  .logo .word{font-size:1.8rem}
   .logo .tag{display:none}
-  .hero-in{padding-top:44px;padding-bottom:56px}
-  .hero h1.eyebrow{margin-bottom:1.5rem;max-width:100%}
-  .profile-photo{width:168px;margin-bottom:1.4rem}
+  .menu-btn{width:48px;height:48px;flex-shrink:0}
+  .mobile-nav{padding:.4rem 18px 1.1rem}
+  .mobile-nav a:not(.btn){display:flex;align-items:center;min-height:50px;padding:.7rem 0}
+  .mobile-nav .btn{width:100%;min-height:50px}
+
+  /* Hero */
+  .hero-in{padding:36px 18px 48px}
+  .hero h1.eyebrow{margin-bottom:1.4rem;max-width:100%;justify-content:center;border-radius:20px;padding:.5rem .95rem;font-size:.83rem}
+  .eyebrow .dot{flex-shrink:0}
+  .profile-photo{width:min(168px,54vw);margin-bottom:1.35rem}
   .profile-photo img{box-shadow:7px 7px 0 var(--mint2)}
-  .collage{grid-template-columns:1fr;gap:20px;margin-top:44px;padding:0 18px}
+  .profile-intro{font-size:1.03rem;margin-bottom:1.3rem}
+  .hero-cta{gap:.7rem}
+  .hero-cta .btn,.cta-btns .btn{flex:1 1 100%;min-height:52px}
+  .social-row{gap:.7rem;margin-top:1.1rem}
+  .social-btn{width:54px;height:54px}
+  .collage{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:44px;padding:0 18px}
   .collage .c1 img,.collage .c2 img{aspect-ratio:16/10}
   .chip-a{left:10px;bottom:14px}
   .chip-b{right:10px;top:14px}
   .chip-c{display:none}
-  .service-cards{grid-template-columns:1fr}
-  /* Portofolio di HP: grid 2 kolom x 2 baris, bukan 1 kolom vertikal */
-  .example-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-top:30px}
-  .example-card{min-width:0}
+
+  /* Tentang Saya */
+  .about{padding:52px 0 60px}
+  .about-copy{font-size:1.03rem;gap:1rem;margin-top:1.15rem}
+  .about-cta .btn{width:100%;min-height:52px}
+
+  /* Layanan */
+  .services{padding:64px 0 60px}
+  .services-grid{gap:40px}
+  .check-list{gap:1.1rem;margin:1.7rem 0 1.9rem}
+  .check-list li{font-size:1.03rem;gap:.8rem}
+  .check-list .ck{width:25px;height:25px}
+  .services .btn-mint{width:100%;min-height:52px}
+  .services-visual{margin-bottom:30px}
+  .float-note{right:10px;bottom:-24px;width:min(300px,90%);padding:.9rem 1rem}
+  .service-cards{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:58px}
+  .service-card{padding:1.35rem;min-width:0}
+  .service-card a{min-height:44px}
+  .service-card p{font-size:.98rem}
+
+  /* FAQ */
+  .faq{padding:64px 0 68px}
+  .faq-grid{gap:34px}
+  .faq .btn{width:100%;min-height:52px}
+  .faq-q{font-size:1rem;padding:1rem 1.05rem;min-height:58px}
+  .faq-a{padding:0 1.05rem 1.1rem;font-size:.98rem}
+
+  /* Portofolio: selalu 2 kolom di HP (320–430px), tidak menjadi 1 kolom */
+  .examples{padding:64px 0 72px}
+  .examples-head{gap:20px}
+  .filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:1.7rem}
+  .filter-btn{width:100%;min-height:48px;padding:.6rem .5rem;font-size:.93rem}
+  .example-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin-top:28px}
   .example-card .thumb{border-radius:13px}
-  .example-card img{aspect-ratio:4/3}
-  .example-card .kind{left:8px;top:8px;font-size:.64rem;padding:.22rem .5rem;border-radius:6px;max-width:calc(100% - 16px)}
-  .example-card h3{margin-top:.85rem;font-size:1rem;line-height:1.35;overflow-wrap:break-word}
-  .example-card p{margin-top:.4rem;font-size:.85rem;line-height:1.5;overflow-wrap:break-word}
-  .example-card a{margin-top:.55rem;font-size:.85rem;line-height:1.4}
-  .filter-row{gap:.5rem;margin-top:1.8rem}
-  .filter-btn{padding:.5rem .95rem;font-size:.9rem}
-  .float-note{right:12px;bottom:-20px}
-  .services-visual{margin-bottom:26px}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
-  .hero-cta .btn,.cta-btns .btn{flex:1 1 100%}
-  section{scroll-margin-top:78px}
+  .example-card img{aspect-ratio:4/3;width:100%;object-fit:cover}
+  .example-card .kind{left:8px;top:8px;font-size:.64rem;line-height:1.3;padding:.24rem .5rem;border-radius:6px;max-width:calc(100% - 16px)}
+  .example-card h3{margin-top:.85rem;font-size:1rem;line-height:1.35}
+  .example-card p{margin-top:.4rem;font-size:.86rem;line-height:1.52}
+  .example-card a{font-size:.86rem;line-height:1.4;min-height:44px;padding-top:.8rem}
+  .progress-line{margin-top:40px}
+  .examples .hero-note{margin-top:.8rem}
+
+  /* CTA & footer */
+  .cta{padding:72px 0}
+  .cta h2{font-size:clamp(2.1rem,10.5vw,2.9rem)}
+  .cta-btns{gap:.7rem;margin-top:1.9rem}
+  .copy-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2rem .55rem}
+  .copy-row strong{overflow-wrap:anywhere}
+  .copy-btn{min-height:44px;padding:.5rem .45rem}
+  footer{padding:56px 0 34px}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+  footer li a{display:flex;align-items:center;min-height:44px;padding:.45rem 0;font-size:.96rem}
+  .footer-bottom{margin-top:40px;flex-direction:column;gap:.4rem}
+  .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 0}
+  section{scroll-margin-top:76px}
+}
+
+/* HP kecil (320–380px): perkecil seperlunya, grid portofolio tetap 2 kolom */
+@media (max-width:380px){
+  .wrap{padding:0 15px}
+  .hero-in{padding-left:15px;padding-right:15px}
+  .mobile-nav{padding-left:15px;padding-right:15px}
+  .hero h1.eyebrow{font-size:.79rem;padding:.48rem .8rem}
+  .profile-photo{width:min(152px,52vw)}
+  .profile-intro{font-size:1rem}
+  .social-btn{width:50px;height:50px}
+  .social-btn svg{width:24px;height:24px}
+  .example-grid{gap:22px 12px}
+  .example-card h3{font-size:.95rem}
+  .example-card p{font-size:.82rem}
+  .example-card a{font-size:.82rem}
+  .example-card .kind{font-size:.6rem;left:7px;top:7px;max-width:calc(100% - 14px)}
+  .filter-btn{font-size:.89rem}
+  .service-card{padding:1.2rem}
+  .float-note{width:min(290px,94%)}
+  .footer-grid{gap:20px 16px}
+  footer li a{font-size:.92rem}
 }
 </style>
 </head>
