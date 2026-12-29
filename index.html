@@ -216,7 +216,18 @@ footer li a:hover{color:#fff;text-decoration:underline}
   .chip-a{left:10px;bottom:14px}
   .chip-b{right:10px;top:14px}
   .chip-c{display:none}
-  .service-cards,.example-grid{grid-template-columns:1fr}
+  .service-cards{grid-template-columns:1fr}
+  /* Portofolio di HP: grid 2 kolom x 2 baris, bukan 1 kolom vertikal */
+  .example-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-top:30px}
+  .example-card{min-width:0}
+  .example-card .thumb{border-radius:13px}
+  .example-card img{aspect-ratio:4/3}
+  .example-card .kind{left:8px;top:8px;font-size:.64rem;padding:.22rem .5rem;border-radius:6px;max-width:calc(100% - 16px)}
+  .example-card h3{margin-top:.85rem;font-size:1rem;line-height:1.35;overflow-wrap:break-word}
+  .example-card p{margin-top:.4rem;font-size:.85rem;line-height:1.5;overflow-wrap:break-word}
+  .example-card a{margin-top:.55rem;font-size:.85rem;line-height:1.4}
+  .filter-row{gap:.5rem;margin-top:1.8rem}
+  .filter-btn{padding:.5rem .95rem;font-size:.9rem}
   .float-note{right:12px;bottom:-20px}
   .services-visual{margin-bottom:26px}
   .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
