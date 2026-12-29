@@ -37,8 +37,12 @@ section{scroll-margin-top:92px}
 .btn-primary:hover{background:var(--teal-dark)}
 .btn-mint{background:var(--mint);border-color:var(--mint);color:var(--ink)}
 .btn-ghost-dark{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
-.btn-shopee{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
+.btn-shopee{background:#ee4d2d;border-color:#ee4d2d;color:#fff;flex-wrap:nowrap}
 .btn-shopee:hover{background:#d73211;border-color:#d73211}
+.btn-shopee .btn-label{white-space:nowrap}
+.btn-shopee .label-short{display:none}
+.ext-arrow{flex-shrink:0;line-height:1}
+footer .shopee-link{display:inline-flex;align-items:center;gap:.35rem;flex-wrap:nowrap;white-space:nowrap}
 .about-cta{margin-top:.4rem}
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.85rem;color:var(--teal);background:#e7f6f2;border:1px solid #cdeae2;padding:.35rem .85rem;border-radius:999px}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
@@ -241,6 +245,9 @@ footer li a:hover{color:#fff;text-decoration:underline}
   .about{padding:52px 0 60px}
   .about-copy{font-size:1.03rem;gap:1rem;margin-top:1.15rem}
   .about-cta .btn{width:100%;min-height:52px}
+  .btn-shopee{font-size:.95rem;padding-left:.9rem;padding-right:.9rem;gap:.45rem}
+  .btn-shopee .label-full{display:none}
+  .btn-shopee .label-short{display:inline}
 
   /* Layanan */
   .services{padding:64px 0 60px}
@@ -309,6 +316,7 @@ footer li a:hover{color:#fff;text-decoration:underline}
   .example-card a{font-size:.82rem}
   .example-card .kind{font-size:.6rem;left:7px;top:7px;max-width:calc(100% - 14px)}
   .filter-btn{font-size:.89rem}
+  .btn-shopee{font-size:.9rem;padding-left:.75rem;padding-right:.75rem}
   .service-card{padding:1.2rem}
   .float-note{width:min(290px,94%)}
   .footer-grid{gap:20px 16px}
@@ -381,7 +389,7 @@ footer li a:hover{color:#fff;text-decoration:underline}
       <div class="about-copy">
         <p>Nama saya <strong>Naufal Bustan Taufik</strong>, dikenal sebagai <strong>emvolt</strong>. Saya telah berpengalaman selama <strong>lebih dari 5 tahun sebagai reseller</strong> di dunia bisnis dan e-commerce, dengan <strong>lebih dari 7.000 penjualan</strong>. Selama perjalanan tersebut, saya telah mengembangkan berbagai kemampuan, mulai dari strategi pemasaran digital, pengelolaan produk, pelayanan pelanggan, hingga pengembangan strategi penjualan.</p>
         <p>Pengalaman ini mengajarkan saya pentingnya <strong>konsistensi, kreativitas, dan kemampuan beradaptasi</strong> dalam menghadapi persaingan bisnis. Saya memiliki ketertarikan besar terhadap dunia kewirausahaan, teknologi, dan pengembangan bisnis digital. Bagi saya, setiap pengalaman adalah kesempatan untuk terus belajar, berkembang, dan menciptakan peluang baru.</p>
-        <p class="about-cta"><a class="btn btn-shopee" href="https://shopee.co.id/naufal.bt" target="_blank" rel="noopener">Kunjungi toko Shopee saya — naufal.bt ↗</a></p>
+        <p class="about-cta"><a class="btn btn-shopee" href="https://shopee.co.id/naufal.bt" target="_blank" rel="noopener"><span class="btn-label"><span class="label-full">Kunjungi toko Shopee saya — naufal.bt</span><span class="label-short">Toko Shopee saya — naufal.bt</span></span><span class="ext-arrow" aria-hidden="true">↗</span></a></p>
       </div>
     </div>
   </div>
@@ -600,7 +608,7 @@ footer li a:hover{color:#fff;text-decoration:underline}
       <div>
         <h4>Tautan</h4>
         <ul>
-          <li><a href="https://shopee.co.id/naufal.bt" target="_blank" rel="noopener">Shopee — naufal.bt ↗</a></li>
+          <li><a class="shopee-link" href="https://shopee.co.id/naufal.bt" target="_blank" rel="noopener"><span>Shopee — naufal.bt</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/emvolt17" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="#faq">Tanya jawab</a></li>
           <li><a href="#kontak">Kontak</a></li>
